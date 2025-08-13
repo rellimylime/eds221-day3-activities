@@ -1,0 +1,73 @@
+---
+title: "Conditional statements & for loops"
+format: html
+execute:
+  warning: FALSE
+  message: FALSE
+---
+# Part 2
+## Conditional Statements
+```{r}
+# Task 1
+
+# Set PM 2.5
+pm2_5 <- 120
+
+# For loop to determine health risk
+if (pm2_5 < 100) {
+  print("Low to moderate risk")
+} else if (150 > pm2_5 | pm2_5 >= 100) {
+  print("Unhealthy for sensitive groups")
+} else
+  print("Health risk present")
+```
+```{r}
+# Task 2
+
+# Define species
+species <- "blue boobie"
+
+# Detect whale in string
+if (stringr::str_detect(species, "whale")) {
+  print("You found a whale!")
+}
+```
+
+```{r}
+# Task 3
+
+# Set base burrito price
+base_burrito <- 6.50
+
+# Define main ingredient
+main_ingredient <- "veggie"
+
+if (main_ingredient == "veggie") {
+  base_burrito
+} else if (main_ingredient == "chicken") {
+  base_burrito + 3.00
+} else if (main_ingredient == "steak") {
+  base_burrito + 3.25
+}
+```
+## For loops
+```{r}
+# Task 4
+
+# Create new vector
+fish <- c(8, 10, 12, 23)
+
+# Create vector with corresponding fish types
+fish_type <- c("goldfish", "tetras", "guppies", "mollies")
+
+for (i in seq_along(fish)) {
+  portion <- fish[i] * 100 / sum(fish)
+  cat(round(portion, 2), "% of the fish in the tank are", fish_type[i], "\n")
+}
+```
+```{r}
+# Task 5
+for (i in seq_along(month.name)) {
+  cat(month.name[i], "is month", i, "\n")
+}
+```
