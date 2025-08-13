@@ -1,0 +1,42 @@
+---
+title: "Conditional statements & for loops"
+format: html
+execute:
+  warning: FALSE
+  message: FALSE
+---
+## Part 3
+```{r}
+# Setup
+library(tidyverse)
+library(here)
+library(janitor)
+library(dplyr)
+```
+```{r}
+toolik_biochem <- read_csv(here::here("data", "2011_Kling_Akchem.csv"), na = c(".","NA")) %>% clean_names(case = "snake")
+
+inlet_biochem <- toolik_biochem %>% filter(site == "Toolik Inlet") %>% select(p_h, doc_u_m, tdn_u_m)
+
+```
+```{r}
+for (i in seq_along(inlet_biochem)) {
+  mean <- mean(inlet_biochem[[i]], na.rm = TRUE)
+  print(mean)
+}
+
+# using apply()
+inlet_biochem %>% 
+  apply(MARGIN = 2, FUN = mean, na.rm = TRUE)
+
+# using across()
+inlet_biochem %>% summarise(across(where(is.numeric), ~ mean(.x, na.rm = TRUE)))
+
+# using map_df()
+inlet_biochem %>%
+  select(where(is.numeric)) %>%
+  map_df(~ mean(.x, na.rm = TRUE))
+```
+
+
+

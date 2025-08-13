@@ -16,7 +16,7 @@ pm2_5 <- 120
 # For loop to determine health risk
 if (pm2_5 < 100) {
   print("Low to moderate risk")
-} else if (150 > pm2_5 | pm2_5 >= 100) {
+} else if (150 > pm2_5 & pm2_5 >= 100) {
   print("Unhealthy for sensitive groups")
 } else
   print("Health risk present")
